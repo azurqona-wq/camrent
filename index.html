@@ -19,7 +19,11 @@
 var APP_URL = 'https://script.google.com/macros/s/AKfycbyE9PhDCWYc3rAjiBzahYDdyT8DZjkf4Y3Hw_Je67-J-scZOggDopSIj6a_RGESvmRlmA/exec';
 /* Dibuka dari ikon di layar HP/desktop → langsung masuk aplikasi */
 var standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches)) || navigator.standalone === true;
-if (standalone || /[?&]app=1\b/.test(location.search)) location.replace(APP_URL);
+/* Dibuka dari ikon → tampilkan layar "Masuk". Aplikasi dibuka di browser utama (Safari/Chrome)
+   karena di sana akun Google sudah login; mode ikon layar utama memakai penyimpanan login terpisah
+   sehingga Google sering menolak atau terus meminta login. */
+var LAUNCH = standalone || /[?&]app=1\b/.test(location.search);
+if (LAUNCH) document.documentElement.className = 'launch';
 </script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -35,6 +39,8 @@ h1{margin:18px 0 4px;font-size:30px;letter-spacing:.5px;color:#fff}
 .card b{color:#fff}.card ol{margin:6px 0 0;padding-left:20px}.card li{margin:3px 0}
 .mut{color:#9fbcaa;font-size:12px;margin-top:18px}
 .hide{display:none}
+.launch .setup{display:none}.only-launch{display:none}.launch .only-launch{display:block}
+.note{margin-top:14px;font-size:13px;color:#C5DDBD;line-height:1.5}
 </style>
 </head>
 <body>
@@ -43,19 +49,22 @@ h1{margin:18px 0 4px;font-size:30px;letter-spacing:.5px;color:#fff}
   <h1>CAMRENT</h1>
   <p class="tag">Dashboard Sewa Kamera · Capture Moments, Manage Smarter.</p>
 
-  <a class="btn pri" id="open" href="#">Buka aplikasi CAMRENT</a>
-  <button class="btn sec hide" id="install">Pasang ikon di perangkat ini</button>
+  <a class="btn pri" id="open" href="#" target="_blank" rel="noopener">Masuk ke CAMRENT</a>
+  <a class="btn sec only-launch" id="here" href="#">Buka di jendela ini</a>
+  <p class="note only-launch">Aplikasi dibuka di browser (Safari/Chrome) agar akun Google Anda langsung terbaca. Bila tetap diminta login, masuk dengan akun Google yang didaftarkan pemilik.</p>
+  <button class="btn sec hide setup" id="install">Pasang ikon di perangkat ini</button>
 
-  <div class="card" id="howto">
+  <div class="card setup" id="howto">
     <b>Pasang ikon CAMRENT di layar perangkat:</b>
     <div id="h-android" class="hide"><ol><li>Ketuk menu <b>⋮</b> di kanan atas Chrome.</li><li>Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li><li>Ketuk <b>Tambahkan / Instal</b>.</li></ol></div>
     <div id="h-ios" class="hide"><ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.</li></ol></div>
     <div id="h-desk" class="hide"><ol><li>Di Chrome/Edge, klik ikon <b>Instal</b> (monitor dengan panah) di ujung kanan kolom alamat,<br>atau menu <b>⋮</b> → <b>Transmisi, simpan, dan bagikan</b> → <b>Instal halaman sebagai aplikasi</b>.</li><li>Klik <b>Instal</b>. Ikon CAMRENT muncul di desktop dan menu Start/Launchpad.</li></ol></div>
   </div>
-  <p class="mut">Masuk memakai akun Google yang sudah didaftarkan pemilik.</p>
+  <p class="mut setup">Masuk memakai akun Google yang sudah didaftarkan pemilik.</p>
 </div>
 <script>
 document.getElementById('open').href = APP_URL;
+document.getElementById('here').href = APP_URL;
 var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
 document.getElementById(ios ? 'h-ios' : android ? 'h-android' : 'h-desk').classList.remove('hide');
 var deferred = null, ib = document.getElementById('install');
