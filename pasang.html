@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasang Ikon CAMRENT</title>
+<meta name="description" content="Camera Rental Management System – Capture Moments, Manage Smarter.">
+<meta name="theme-color" content="#0B3D2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="CAMRENT">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(120% 90% at 20% 0%,#145A40 0%,#0B3D2E 45%,#062019 100%);color:#E5EBDD;display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}
+.box{width:100%;max-width:460px;text-align:center}
+.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+h1{margin:16px 0 4px;font-size:28px;letter-spacing:.5px;color:#fff}
+.tag{margin:0 0 22px;color:#C5DDBD;font-size:15px}
+.btn{display:block;width:100%;padding:15px 18px;border:0;border-radius:14px;font-weight:600;font-size:16px;font-family:inherit;cursor:pointer;text-decoration:none;text-align:center}
+.pri{background:#45A66B;color:#fff}.sec{margin-top:10px;background:rgba(197,221,189,.12);color:#E5EBDD;border:1px solid rgba(197,221,189,.25)}
+.card{margin-top:20px;text-align:left;background:rgba(6,32,25,.55);border:1px solid rgba(197,221,189,.18);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.55}
+.card b{color:#fff}.card ol{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.mut{color:#9fbcaa;font-size:12.5px;margin-top:16px;line-height:1.5}.hide{display:none}
+.spin{width:34px;height:34px;border:3px solid rgba(197,221,189,.25);border-top-color:#C5DDBD;border-radius:50%;margin:22px auto 10px;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <img class="logo" src="icon-512.png" alt="Logo CAMRENT" width="104" height="104">
+  <h1>Pasang Ikon CAMRENT</h1>
+  <p class="tag">Ikon di layar HP/desktop yang langsung membuka aplikasi.</p>
+  <div class="card"><b>Langkahnya:</b><ol><li>Ketuk tombol <b>Mulai pasang ikon</b> di bawah.</li><li>Di halaman berikutnya, ikuti petunjuk untuk menambahkan ikon ke layar.</li><li>Ketuk <b>Selesai – buka CAMRENT</b>.</li></ol></div>
+  <button class="btn pri" id="start" style="margin-top:16px">Mulai pasang ikon</button>
+  <a class="btn sec" id="open" href="#">Langsung buka CAMRENT</a>
+  <p class="mut">Buka halaman ini di <b>Chrome</b> (Android/komputer) atau <b>Safari</b> (iPhone/iPad), bukan dari dalam WhatsApp atau Instagram.</p>
+</div>
+<script>
+document.getElementById('open').href=APP_URL;
+document.getElementById('start').onclick=function(){try{localStorage.setItem('camrent_pasang',String(Date.now()+10*60*1000))}catch(e){}location.href='./';};
+</script>
+</body>
+</html>
